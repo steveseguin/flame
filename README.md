@@ -1,5 +1,7 @@
 # FLAME
 
+**[Open FLAME MP3 Studio](https://steveseguin.github.io/flame/)** to convert audio in your browser. Your files stay on your device. [Build instructions](web/README.md).
+
 FLAME is [Forecast](https://overcast.fm/forecast)’s modifications of the [LAME](https://lame.sourceforge.io/) MP3 encoder, optimized for podcasts. 
 
 FLAME achieves a significant leap in quality, especially in the 64–128 kbit/s range. The output is standard CBR MP3, playable by everything, everywhere.
