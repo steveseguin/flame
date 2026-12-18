@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#151215"/>
+  <circle cx="1090" cy="0" r="420" fill="#2e2022"/>
+  <path d="M80 518h1040" stroke="#563a3c" stroke-width="2"/>
+  <text x="82" y="120" fill="#ffad76" font-family="DejaVu Sans Mono" font-size="24" letter-spacing="5">LOCAL AUDIO ENCODER / WASM</text>
+  <text x="73" y="315" fill="#fff6f0" font-family="DejaVu Sans" font-weight="700" font-size="124" letter-spacing="-10">FLAME<tspan fill="#ffad76"> MP3</tspan></text>
+  <text x="82" y="390" fill="#e5d4df" font-family="DejaVu Sans" font-size="36">One track or a whole album.</text>
+  <text x="82" y="447" fill="#e5d4df" font-family="DejaVu Sans" font-size="30">Fixed bitrate. No uploads.</text>
+  <g transform="translate(922 203) scale(2.7)">
+    <rect width="64" height="64" rx="14" fill="#3a2728"/>
+    <path fill="#ffad76" d="M34 7c1 11-10 13-8 24-4-2-6-6-6-10-6 7-9 13-9 19a21 21 0 0 0 42 0c0-10-6-17-11-22 1 7-2 9-4 11 1-9-1-15-4-22Z"/>
+    <path fill="#502c27" d="M32 34c3 6 9 9 9 14a9 9 0 1 1-18 0c0-5 5-9 9-14Z"/>
+  </g>
+</svg>

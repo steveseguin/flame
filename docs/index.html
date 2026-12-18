@@ -1,16 +1,33 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Encode audio to fixed-bitrate FLAME MP3 in your browser. Audio never leaves your device.">
-<title>FLAME MP3 Studio</title><link rel="stylesheet" href="./style.css">
-<script type="module" src="./studio.mjs"></script></head>
+<title>FLAME MP3 Studio | Batch Audio to MP3 Converter</title>
+<meta name="description" content="Convert audio files or entire albums to fixed-bitrate MP3 with the FLAME encoder. Free browser-based batch conversion, ZIP downloads, and no audio uploads.">
+<link rel="canonical" href="https://steveseguin.github.io/flame/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#21191d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FLAME MP3 Studio">
+<meta property="og:title" content="FLAME MP3 Studio · Batch Audio to MP3">
+<meta property="og:description" content="Convert an album to MP3 at a fixed bitrate. No uploads. Download the tracks together as a ZIP.">
+<meta property="og:url" content="https://steveseguin.github.io/flame/">
+<meta property="og:image" content="https://steveseguin.github.io/flame/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FLAME MP3 Studio: Batch audio to MP3, entirely in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"FLAME MP3 Studio","url":"https://steveseguin.github.io/flame/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern browser with WebAssembly and Web Audio","description":"Convert one or more audio files to fixed-bitrate MP3 without uploading audio.","image":"https://steveseguin.github.io/flame/share.png","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}
+</script>
+<link rel="stylesheet" href="./style.css?v=2">
+<script type="module" src="./studio.mjs?v=2"></script></head>
 <body><main>
 <header><div class="eyebrow">LOCAL AUDIO ENCODER <span aria-hidden="true">/</span> WASM</div>
-<h1>FLAME <em>MP3</em></h1><p>Fixed bitrate. Highest encoder effort. No audio uploads.</p></header>
+<h1>FLAME <em>MP3</em></h1><p>Convert audio to MP3 at a fixed bitrate. One track or a whole album, no uploads.</p></header>
 <form id="converter">
 <label id="drop" class="drop" for="file"><span class="plus" aria-hidden="true">+</span>
-<span><strong id="filename">Choose an audio file</strong><small id="file-info">Or drop one here. Formats depend on your browser.</small></span>
-<input type="file" id="file" accept="audio/*,.wav,.flac,.mp3,.m4a,.aac,.aif,.aiff,.ogg,.opus,.webm"></label>
+<span><strong id="filename">Choose audio files</strong><small id="file-info">Select or drop one or more tracks. Formats depend on your browser.</small></span>
+<input type="file" id="file" multiple accept="audio/*,.wav,.flac,.mp3,.m4a,.aac,.aif,.aiff,.ogg,.opus,.webm"></label>
 <div class="settings">
 <label>Target bitrate <select id="bitrate" name="bitrate"></select></label>
 <label>Channels <select id="channels"><option value="keep">Keep mono or stereo</option><option value="mono">Mix down to mono</option></select></label>
@@ -18,13 +35,17 @@
 </div>
 <p id="hint" class="hint">96 kbps is a good starting point for stereo speech.</p>
 <div class="actions"><button id="convert" disabled>Convert to MP3</button><button type="button" id="cancel" class="secondary" hidden>Cancel</button></div>
-<progress id="progress" max="1" aria-label="Encoding progress" hidden></progress>
+<progress id="progress" max="1" aria-label="Batch encoding progress" hidden></progress>
 <p id="status" role="status" aria-live="polite"></p>
+<ol id="tracks" aria-label="Conversion results"></ol>
 </form>
 <section id="result" aria-labelledby="result-title" hidden>
-<h2 id="result-title">Your MP3 is ready</h2><p id="metrics"></p><audio id="player" controls preload="metadata"></audio>
-<a class="button" id="download" download>Download MP3</a>
+<h2 id="result-title">Your MP3 is ready</h2><p id="metrics"></p><p id="preview-name"></p>
+<audio id="player" controls preload="metadata" aria-labelledby="preview-name"></audio>
+<a class="button" id="download" download>Download MP3</a><button id="zip" type="button" hidden>Download ZIP</button>
 </section>
-<footer><p>Uses Forecast’s FLAME encoder with quality 0 and constant bitrate. FLAME falls back to its standard CBR path above 160 kbps per output channel.</p>
+<footer><h2>How batch conversion works</h2>
+<p>Choose one bitrate between 32 and 320 kbps for all selected tracks. The app encodes them one at a time so it doesn’t have to decode the whole album at once. Save the MP3s separately or together as a ZIP.</p>
+<p>Uses Forecast’s FLAME encoder with quality 0 and constant bitrate. FLAME falls back to its standard CBR path above 160 kbps per output channel.</p>
 <p><a href="https://github.com/steveseguin/flame">Encoder project</a> · <a href="https://github.com/steveseguin/flame/tree/main/web">Build source</a> · <a href="./COPYING">Library license</a></p></footer>
 </main></body></html>

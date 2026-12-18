@@ -3,7 +3,7 @@
 Browser-local, fixed-bitrate MP3 encoding powered by the FLAME fork at
 `28370fe33d6177208f731a3ef1f290605d117a04`. The browser decodes the input and a
 dedicated worker runs the C encoder through WebAssembly. No audio is sent to a
-server. The worker can be canceled. The MP3 carries an Info/LAME seek and
+server. The worker can be canceled. Select multiple tracks to apply the same settings and download them individually or in one ZIP. Files are decoded one at a time, and failed tracks do not stop the rest. The MP3 carries an Info/LAME seek and
 delay/padding header when the bitrate leaves room for it.
 
 Select any standard MPEG-1 Layer III CBR bitrate from 32–320 kbps. The encoder
@@ -33,3 +33,5 @@ seek header. They are not listening tests.
 The FLAME source is distributed with its existing notices and license; see
 `../COPYING`. The application-specific files in `app/`, `test/`
 and `build.sh` are licensed under LGPL-2.0-or-later.
+
+The editable Open Graph artwork is in `app/share.svg`; the checked-in PNG is rendered from it.

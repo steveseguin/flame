@@ -22,5 +22,5 @@ emcc -O3 -I"$src/lame/include" app/encoder.c "$work/lame/libmp3lame/.libs/libmp3
   -sEXPORTED_RUNTIME_METHODS=HEAPU8,HEAPF32 \
   -sEXPORTED_FUNCTIONS='["_flame_open","_malloc","_free","_lame_encode_buffer_ieee_float","_lame_encode_flush","_lame_get_lametag_frame","_lame_close"]' \
   -o "$dist/flame.mjs"
-cp app/{index.html,style.css,studio.mjs,worker.mjs,encode.mjs,rates.mjs} "$dist"/
+cp app/{index.html,style.css,studio.mjs,worker.mjs,encode.mjs,rates.mjs,zip.mjs,favicon.svg,share.png,sitemap.xml} "$dist"/
 cp "$src/COPYING" "$dist/COPYING"
